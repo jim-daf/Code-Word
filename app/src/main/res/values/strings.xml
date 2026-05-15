@@ -27,6 +27,7 @@
     <string name="document_viewer_name">Viewer</string>
     <string name="document_viewer_send_email_chooser">Send email…</string>
     <string name="document_viewer_send_email_subject">Code Word</string>
+    <string name="document_viewer_no_app_for_link">No app available to open this link</string>
 
     <!-- clip data -->
     <string name="clip_seed_label">Code Word game seed</string>

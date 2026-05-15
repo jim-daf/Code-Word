@@ -1,5 +1,6 @@
 package com.peaceray.codeword.presentation.view.activities
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -7,6 +8,7 @@ import android.view.MenuItem
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import com.peaceray.codeword.R
 import com.peaceray.codeword.databinding.ActivityDocViewerBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -132,14 +134,14 @@ class DocViewerActivity: CodeWordActivity() {
                 emailIntent.setData(Uri.parse("mailto:"))
                 emailIntent.putExtra(Intent.EXTRA_EMAIL, arrayOf(address))
                 emailIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.document_viewer_send_email_subject))
-                startActivity(Intent.createChooser(emailIntent, getString(R.string.document_viewer_send_email_chooser)))
+                launchExternal(Intent.createChooser(emailIntent, getString(R.string.document_viewer_send_email_chooser)))
                 true
             }
             path.contains("://") -> {
                 // send to a browser activity (or other viewer, e.g. NYT Games app)
                 val uri = Uri.parse(path)
                 val intent = Intent(Intent.ACTION_VIEW, uri)
-                startActivity(intent)
+                launchExternal(intent)
                 true
             }
             else -> {
@@ -147,6 +149,18 @@ class DocViewerActivity: CodeWordActivity() {
                 if (oldUrl != null) urlStack.add(oldUrl)
                 view?.loadUrl(path)
                 true
+            }
+        }
+
+        private fun launchExternal(intent: Intent) {
+            try {
+                startActivity(intent)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(
+                    this@DocViewerActivity,
+                    R.string.document_viewer_no_app_for_link,
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }

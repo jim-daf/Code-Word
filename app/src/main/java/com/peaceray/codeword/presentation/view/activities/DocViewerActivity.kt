@@ -1,5 +1,6 @@
 package com.peaceray.codeword.presentation.view.activities
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -7,6 +8,7 @@ import android.view.MenuItem
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import com.peaceray.codeword.R
 import com.peaceray.codeword.databinding.ActivityDocViewerBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -139,7 +141,15 @@ class DocViewerActivity: CodeWordActivity() {
                 // send to a browser activity (or other viewer, e.g. NYT Games app)
                 val uri = Uri.parse(path)
                 val intent = Intent(Intent.ACTION_VIEW, uri)
-                startActivity(intent)
+                try {
+                    startActivity(intent)
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(
+                        this@DocViewerActivity,
+                        getString(R.string.document_viewer_no_app_for_link),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
                 true
             }
             else -> {
